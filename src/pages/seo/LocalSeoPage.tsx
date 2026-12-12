@@ -1,4 +1,5 @@
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import Link from '../../components/HairLink';
 import { CheckCircle, Languages, Plane, ShieldCheck, Stethoscope, WalletCards } from 'lucide-react';
 import SEOHead from '../../components/SEOHead';
 import { getHairAssetUrl, mountHairPath } from '../../config/hostedPath';

@@ -88,7 +88,8 @@ export default function SEOHead({
       setMeta('meta[name="twitter:image"]', { name: 'twitter:image', content: image });
     }
 
-    document.head.querySelectorAll('link[data-seo="dynamic"]').forEach((node) => node.remove());
+    document.head.querySelectorAll('link[rel="canonical"]').forEach((node) => node.remove());
+    if (alternates.length) document.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((node) => node.remove());
     const canonicalLink = document.createElement('link');
     canonicalLink.rel = 'canonical';
     canonicalLink.href = canonical;
@@ -99,7 +100,10 @@ export default function SEOHead({
       const link = document.createElement('link');
       link.rel = 'alternate';
       link.hreflang = alternateLang;
-      link.href = `${PUBLIC_ORIGIN}${publicPath(alternatePath, alternateLang)}`;
+      const targetLanguage = alternateLang === 'x-default'
+        ? alternates.find((item) => item.lang !== 'x-default' && item.path === alternatePath)?.lang ?? lang
+        : alternateLang;
+      link.href = `${PUBLIC_ORIGIN}${publicPath(alternatePath, targetLanguage)}`;
       link.dataset.seo = 'dynamic';
       document.head.appendChild(link);
     });

@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Link from '../../components/HairLink';
 import {
   ArrowRight,
   CheckCircle,
@@ -10,7 +10,7 @@ import {
   Users,
 } from 'lucide-react';
 import SEOHead from '../../components/SEOHead';
-import { getHairAssetUrl } from '../../config/hostedPath';
+import { getHairAssetUrl, mountHairPathForLanguage } from '../../config/hostedPath';
 
 type Lang = 'fr' | 'en';
 type Variant = 'bestClinic' | 'medicalTeam' | 'bookingChecklist';
@@ -269,9 +269,9 @@ export default function BestClinicPage({ lang, variant }: { lang: Lang; variant:
                 {isFr ? 'Demander une analyse capillaire' : 'Request a hair assessment'}
                 <ArrowRight className="ml-2" size={19} />
               </Link>
-              <Link to={page.alternatePath} className="inline-flex items-center justify-center rounded-xl border border-white/60 px-7 py-4 font-bold hover:bg-white/10 transition">
+              <a href={mountHairPathForLanguage(page.alternatePath, lang === 'fr' ? 'en' : 'fr')} hrefLang={lang === 'fr' ? 'en' : 'fr'} className="inline-flex items-center justify-center rounded-xl border border-white/60 px-7 py-4 font-bold hover:bg-white/10 transition">
                 {isFr ? 'Read in English' : 'Lire en français'}
-              </Link>
+              </a>
             </div>
           </div>
         </div>

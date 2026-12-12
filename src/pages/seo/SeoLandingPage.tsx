@@ -1,7 +1,7 @@
-import { Link } from 'react-router-dom';
+import Link from '../../components/HairLink';
 import { CheckCircle, ArrowRight, ShieldCheck, Stethoscope, Plane, Hotel, Languages, Clock3 } from 'lucide-react';
 import SEOHead from '../../components/SEOHead';
-import { mountHairPath } from '../../config/hostedPath';
+import { mountHairPath, mountHairPathForLanguage } from '../../config/hostedPath';
 
 type Lang = 'fr' | 'en';
 
@@ -328,7 +328,7 @@ export default function SeoLandingPage({ pageKey, lang }: { pageKey: PageKey; la
             <p className="text-lg md:text-xl text-blue-50 leading-relaxed mb-8">{page.intro}</p>
             <div className="flex flex-wrap gap-4">
               <Link to="/contact" className="bg-white text-[#224671] px-7 py-4 rounded-lg font-bold hover:bg-blue-50 transition">{base.cta}</Link>
-              <Link to={page.alternatePath} className="border border-white/70 px-7 py-4 rounded-lg font-bold hover:bg-white/10 transition">{lang === 'fr' ? 'Read in English' : 'Lire en français'}</Link>
+              <a href={mountHairPathForLanguage(page.alternatePath, lang === 'fr' ? 'en' : 'fr')} hrefLang={lang === 'fr' ? 'en' : 'fr'} className="border border-white/70 px-7 py-4 rounded-lg font-bold hover:bg-white/10 transition">{lang === 'fr' ? 'Read in English' : 'Lire en français'}</a>
             </div>
           </div>
         </div>

@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import Link from './HairLink';
 import { Menu, X, PhoneCall, Globe, MessageCircle } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import {
@@ -11,7 +12,7 @@ import {
   type SiteLanguage,
 } from '../config/localizedRoutes';
 import { getPhoneUrl, getWhatsAppUrl, WHATSAPP_DISPLAY } from '../config/contactCore';
-import { isEnglishMountedHairPath, mountHairPathForLanguage } from '../config/hostedPath';
+import { getAppPathname, isEnglishMountedHairPath, mountHairPathForLanguage } from '../config/hostedPath';
 
 const Navigation = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -25,7 +26,7 @@ const Navigation = () => {
   }, [location.pathname, language, setLanguage]);
 
   const switchLanguage = (target: SiteLanguage) => {
-    const destination = getAlternateRoute(location.pathname, target);
+    const destination = getAlternateRoute(getAppPathname(), target);
     setLanguage(target);
     setIsLangMenuOpen(false);
     setIsMenuOpen(false);

@@ -64,7 +64,7 @@ function DeferredGlobalLeadForm() {
     const marker = markerRef.current;
     if (!marker || shouldLoad) return;
 
-    if (!('IntersectionObserver' in window)) {
+    if (typeof IntersectionObserver === 'undefined') {
       const timeout = window.setTimeout(() => setShouldLoad(true), 1200);
       return () => window.clearTimeout(timeout);
     }

@@ -81,6 +81,7 @@ export function getHairRouterBasename() {
 
 /** React Router already applies the mounted English basename to internal links. */
 export function getHairLinkPath(pathname: string) {
+  if (activeMountPath === ENGLISH_HAIR_MOUNT_PATH && pathname === '/en') return '/';
   if (activeMountPath === ENGLISH_HAIR_MOUNT_PATH && pathname.startsWith('/en/')) {
     return pathname.slice(3);
   }

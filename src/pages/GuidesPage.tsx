@@ -1,3 +1,4 @@
+import { mountHairPathForLanguage } from '../config/hostedPath';
 import { ArrowRight, BookOpen, Languages } from 'lucide-react';
 import SEOHead from '../components/SEOHead';
 
@@ -151,7 +152,7 @@ export default function GuidesPage({ lang }: GuidesPageProps) {
               ? `${pageCount} pages d’information classées par thème pour préparer votre diagnostic, votre séjour et votre suivi.`
               : `${pageCount} information pages organised by topic to prepare your assessment, trip and follow-up.`}
           </p>
-          <a href={alternate} className="inline-flex items-center gap-2 mt-7 bg-white/15 px-4 py-2 rounded-lg hover:bg-white/25">
+          <a href={mountHairPathForLanguage(alternate, isFr ? 'en' : 'fr')} hrefLang={isFr ? 'en' : 'fr'} className="inline-flex items-center gap-2 mt-7 bg-white/15 px-4 py-2 rounded-lg hover:bg-white/25">
             <Languages size={18} /> {isFr ? 'Read in English' : 'Lire en français'}
           </a>
         </div>
@@ -163,7 +164,7 @@ export default function GuidesPage({ lang }: GuidesPageProps) {
             <h2 className="text-3xl font-bold text-[#224671] mb-7">{category}</h2>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
               {links.map(([href, title, description]) => (
-                <a key={href} href={href} className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all">
+                <a key={href} href={mountHairPathForLanguage(href, lang)} className="bg-white rounded-xl border border-slate-200 p-6 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all">
                   <h3 className="text-xl font-bold text-[#224671] mb-3">{title}</h3>
                   <p className="text-slate-600 mb-5">{description}</p>
                   <span className="inline-flex items-center gap-2 text-[#2f6bfc] font-semibold">

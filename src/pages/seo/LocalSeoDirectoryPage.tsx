@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Link from '../../components/HairLink';
 import SEOHead from '../../components/SEOHead';
 import { getHairLinkPath } from '../../config/hostedPath';
 import { enLocalKeywords, frLocalCities, frLocalKeywords, getLocalPath, ukLocalCities, usLocalCities, type LocalCountry } from '../../config/localSeoData';

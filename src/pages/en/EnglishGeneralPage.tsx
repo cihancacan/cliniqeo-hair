@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Link from '../../components/HairLink';
 import { ArrowRight, CheckCircle2, ShieldCheck } from 'lucide-react';
 import SEOHead from '../../components/SEOHead';
 

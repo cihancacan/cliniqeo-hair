@@ -1,4 +1,5 @@
-import { Link, useLocation } from 'react-router-dom';
+import { useLocation } from 'react-router-dom';
+import Link from './HairLink';
 import { CheckCircle2, ClipboardCheck, Clock3, HelpCircle, Link2, ShieldCheck, Stethoscope } from 'lucide-react';
 
 type Lang = 'fr' | 'en';

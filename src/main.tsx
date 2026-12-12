@@ -66,6 +66,12 @@ document.addEventListener(
     if (anchor.target === '_blank' || anchor.hasAttribute('download')) return;
     if (destination.origin !== window.location.origin) return;
 
+    if (anchor.hreflang) {
+      preserveAttributionParams(destination);
+      anchor.href = destination.href;
+      return;
+    }
+
     const currentLanguage = getSiteLanguage(getAppPathname());
     const localizedPath = localizeInternalPath(stripHairMountPath(destination.pathname), currentLanguage);
 

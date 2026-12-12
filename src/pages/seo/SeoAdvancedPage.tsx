@@ -1,7 +1,7 @@
-import { Link } from 'react-router-dom';
+import Link from '../../components/HairLink';
 import { ArrowRight, CheckCircle2, ExternalLink, Languages, ShieldCheck } from 'lucide-react';
 import SEOHead from '../../components/SEOHead';
-import { mountHairPath } from '../../config/hostedPath';
+import { mountHairPath, mountHairPathForLanguage } from '../../config/hostedPath';
 
 type Lang = 'fr' | 'en';
 
@@ -611,9 +611,9 @@ export default function SeoAdvancedPage({ lang, pageKey }: SeoAdvancedPageProps)
               <Link to="/contact" className="bg-white text-[#2f6bfc] px-7 py-4 rounded-lg font-bold hover:bg-blue-50 transition-colors">
                 {isFr ? 'Diagnostic capillaire gratuit' : 'Free hair assessment'}
               </Link>
-              <Link to={page.alternatePath} className="inline-flex items-center gap-2 border border-white/50 px-5 py-4 rounded-lg hover:bg-white/10">
+              <a href={mountHairPathForLanguage(page.alternatePath, lang === 'fr' ? 'en' : 'fr')} hrefLang={lang === 'fr' ? 'en' : 'fr'} className="inline-flex items-center gap-2 border border-white/50 px-5 py-4 rounded-lg hover:bg-white/10">
                 <Languages size={18} /> {isFr ? 'English version' : 'Version française'}
-              </Link>
+              </a>
             </div>
           </div>
           <img src={page.image} alt={page.imageAlt} className="w-full h-[360px] object-cover rounded-2xl shadow-2xl" loading="eager" />

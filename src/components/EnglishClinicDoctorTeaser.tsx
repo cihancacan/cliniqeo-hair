@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Link from './HairLink';
 import { ArrowRight, Building2, MapPin, ShieldCheck, Stethoscope } from 'lucide-react';
 import { getHairAssetUrl, isEnglishMountedHairPath } from '../config/hostedPath';
 

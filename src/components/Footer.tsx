@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import Link from './HairLink';
 import { Phone, MessageCircle, Mail, MapPin, BookOpen, Smile } from 'lucide-react';
 import { useLanguage } from '../contexts/LanguageContext';
 import SeoKnowledgeHub from './SeoKnowledgeHub';
